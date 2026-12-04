@@ -43,7 +43,7 @@ allTools = [
 
 export async function startServer(): Promise<void> {
   const server = new Server(
-    { name: 'trading-mcp', version: '2.2.0' },
+    { name: 'trading-mcp', version: '2.2.1' },
     { capabilities: { tools: {} } },
   );
 
