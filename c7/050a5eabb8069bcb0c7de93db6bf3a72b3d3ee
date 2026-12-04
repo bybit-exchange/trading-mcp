@@ -1,0 +1,36 @@
+README.md
+  h_df8eef7955e0ba 8,11,32-33,67,363,365,395,401
+README.zh.md
+  h_df8eef7955e0ba 8,11,32-33,67,363,365,395,401
+package-lock.json
+  h_df8eef7955e0ba 3,9
+package.json
+  h_df8eef7955e0ba 3
+src/server.ts
+  h_df8eef7955e0ba 46
+src/tools/card/getCardLimit.ts
+  h_df8eef7955e0ba 1,6-8,10,14
+src/tools/card/index.ts
+  h_df8eef7955e0ba 2-3,7-8
+src/tools/card/listCard.ts
+  h_df8eef7955e0ba 1-16
+src/tools/spread-trading/getSpreadOpenOrders.ts
+  h_df8eef7955e0ba 8
+src/tools/user/listSubAPIKeysV5.ts
+  h_df8eef7955e0ba 8
+src/tools/user/queryAPIKey.ts
+  h_df8eef7955e0ba 8
+src/version.ts
+  h_df8eef7955e0ba 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2-bit.2+419f699",
+  "base_commit_sha": "c7050a5eabb8069bcb0c7de93db6bf3a72b3d3ee",
+  "prompts": {},
+  "humans": {
+    "h_df8eef7955e0ba": {
+      "author": "paul.yang <paul.yang@bybit.com>"
+    }
+  }
+}
