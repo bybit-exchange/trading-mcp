@@ -5,7 +5,7 @@ import type { ToolExecutionContext } from '../../utils/tool-context.js';
 
 export const getSpreadOpenOrders = {
   name: 'getSpreadOpenOrders',
-  description: "Query real-time open orders for spread trading combinations.\nReturns active (unfilled or partially filled) spread combination orders.",
+  description: "Query real-time open spread trading orders.\n\n**Usage Scenarios:**\n- Monitor all currently active spread orders.\n- Filter by a specific spread symbol or base coin.\n- Look up a specific order by `orderId` or `orderLinkId`.\n- Paginate through large result sets using the `cursor` parameter.\n\n**Important:**\n- All query parameters are optional, allowing flexible filtering.\n- During extreme market volatility, responses may be delayed.\n\nAgent hint: GET endpoint requiring authentication. All parameters are optional query parameters.\nReturns currently open (New or PartiallyFilled) spread orders. Supports cursor-based\npagination with a max of 50 results per page. May experience latency during high volatility.",
   inputSchema: z.object({
     symbol: z.string().optional(),
     baseCoin: z.string().optional(),
