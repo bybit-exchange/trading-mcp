@@ -1,0 +1,19 @@
+src/utils/approval.ts
+  s_010eb4eadcebb8::t_3f982b6d882f1f 8,46-52,57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2-bit.2+419f699",
+  "base_commit_sha": "26631e9cf5d5da40bd75fe0edc20346529a4f8d6",
+  "prompts": {},
+  "sessions": {
+    "s_010eb4eadcebb8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29cdc-0e69-7551-b7db-2af18cfa53aa",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "paul.yang <paul.yang@bybit.com>"
+    }
+  }
+}
