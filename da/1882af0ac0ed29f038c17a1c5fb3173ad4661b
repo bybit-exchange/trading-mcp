@@ -1,0 +1,357 @@
+src/tools/account/getAccountInstruments.ts
+  s_010eb4eadcebb8::t_61d3cd0f9b0264 12
+src/tools/account/getBorrowHistory.ts
+  s_010eb4eadcebb8::t_a87c7aa3cd14a6 13
+src/tools/account/getTransactionLog.ts
+  s_010eb4eadcebb8::t_c7bba5e08c836d 18
+src/tools/advanceearn/getAdvanceEarnOrder.ts
+  s_010eb4eadcebb8::t_8c0232d926a81d 16
+src/tools/advanceearn/getAdvanceEarnPosition.ts
+  s_010eb4eadcebb8::t_59ce6344d1fdfa 13
+src/tools/advanceearn/placeAdvanceEarnOrder.ts
+  s_010eb4eadcebb8::t_041ddda0678e97 20,22
+src/tools/affiliate/getAffiliateUserList.ts
+  s_010eb4eadcebb8::t_073f33d1569749 10-14
+src/tools/alpha/getBizTokenList.ts
+  s_010eb4eadcebb8::t_decf7e3f073bd4 10
+src/tools/alpha/getLPOrderList.ts
+  s_010eb4eadcebb8::t_a7a78da631d100 10,13-15
+src/tools/alpha/getOrderList.ts
+  s_010eb4eadcebb8::t_c52b82cba87532 10,13-15
+src/tools/alpha/getPredictionEventDetail.ts
+  s_010eb4eadcebb8::t_b0b516b443217f 12
+src/tools/alpha/getPredictionPriceHistory.ts
+  s_010eb4eadcebb8::t_3d1563ca80305a 13
+src/tools/alpha/getTradeQuote.ts
+  s_010eb4eadcebb8::t_ef189b018f0109 14
+src/tools/asset/accountCoinBalanceQuery.ts
+  s_010eb4eadcebb8::t_a5c83f7de041ce 15-17
+src/tools/asset/convert/QuoteApply.ts
+  s_010eb4eadcebb8::t_b608b9dc7441f7 13,15
+src/tools/asset/deposit/queryDepositRecords.ts
+  s_010eb4eadcebb8::t_4624963aa19e2f 15
+src/tools/asset/deposit/queryInternalDepositRecords.ts
+  s_010eb4eadcebb8::t_66569b0af250cb 15
+src/tools/asset/deposit/querySubMemberDepositRecords.ts
+  s_010eb4eadcebb8::t_1f29c126196489 16
+src/tools/asset/getAssetOverview.ts
+  s_010eb4eadcebb8::t_af50494c534958 12
+src/tools/asset/getDeliveryRecord.ts
+  s_010eb4eadcebb8::t_00dd1c95b0da50 15
+src/tools/asset/getSettlementRecord.ts
+  s_010eb4eadcebb8::t_a4d20fbdb4fb8f 14
+src/tools/asset/interTransferListQuery.ts
+  s_010eb4eadcebb8::t_10d51212960ff0 15
+src/tools/asset/universalTransferListQuery.ts
+  s_010eb4eadcebb8::t_c0937b57cff028 15
+src/tools/asset/userAssetInfoQuery.ts
+  s_010eb4eadcebb8::t_5d02f436d74c57 13
+src/tools/asset/withdraw/queryWithdrawAddresses.ts
+  s_010eb4eadcebb8::t_177faf7d0211cb 12-13
+src/tools/asset/withdraw/queryWithdrawRecords.ts
+  s_010eb4eadcebb8::t_8f7e471c84d411 13,16
+src/tools/bot/createComboBot.ts
+  s_010eb4eadcebb8::t_dbbd6104d8a9a7 21
+src/tools/bot/createFGridBot.ts
+  s_010eb4eadcebb8::t_22edb26a2ecfc0 22
+src/tools/bot/createFMartBot.ts
+  s_010eb4eadcebb8::t_e6531ddbf2af2c 22
+src/tools/bot/createGridBot.ts
+  s_010eb4eadcebb8::t_b31fd74a66350f 15,27
+src/tools/bot/validateGridInput.ts
+  s_010eb4eadcebb8::t_ff8f2571470761 22
+src/tools/broker/getDistributionRecord.ts
+  s_010eb4eadcebb8::t_3bb75b0241be52 13
+src/tools/broker/queryBrokerAllUidDetails.ts
+  s_010eb4eadcebb8::t_e5b6a67749a118 11
+src/tools/broker/queryBrokerEarning.ts
+  s_010eb4eadcebb8::t_3cf681976d9139 14
+src/tools/card/listCard.ts
+  s_010eb4eadcebb8::t_f771b8a763cea5 10
+src/tools/card/queryCardAssetRecords.ts
+  s_b0b4af1512e53d::t_f0e7ad2fe3cb54 28-29
+src/tools/crypto-loan-fixed-term/getCryptoLoanFixedBorrowContractInfo.ts
+  s_010eb4eadcebb8::t_058fd3c3799696 10
+src/tools/crypto-loan-fixed-term/getCryptoLoanFixedBorrowOrderInfo.ts
+  s_010eb4eadcebb8::t_9204f618b66e0c 10
+src/tools/crypto-loan-fixed-term/getCryptoLoanFixedRepaymentHistory.ts
+  s_010eb4eadcebb8::t_100764936e443d 10
+src/tools/crypto-loan-fixed-term/postCryptoLoanFixedBorrow.ts
+  s_010eb4eadcebb8::t_63b8e6a0c23fad 10,18
+src/tools/crypto-loan-fixed-term/postCryptoLoanFixedFullyRepay.ts
+  s_010eb4eadcebb8::t_395f77c36e9260 10
+src/tools/crypto-loan-fixed-term/postCryptoLoanFixedRepayCollateral.ts
+  s_010eb4eadcebb8::t_d262b167f8615e 10
+src/tools/crypto-loan-fixed-term/postCryptoLoanFixedSupply.ts
+  s_010eb4eadcebb8::t_a8bb9515515c4e 14
+src/tools/crypto-loan-fixed-term/postCryptoLoanFixedSupplyOrderCancel.ts
+  s_010eb4eadcebb8::t_aa388717782ec8 11
+src/tools/crypto-loan-flexible/getCryptoLoanFlexibleBorrowHistory.ts
+  s_010eb4eadcebb8::t_5135811dfc453e 10
+src/tools/crypto-loan-flexible/getCryptoLoanFlexibleOngoingCoin.ts
+  s_010eb4eadcebb8::t_dbf3575d7d8466 10
+src/tools/crypto-loan-flexible/getCryptoLoanFlexibleRepaymentHistory.ts
+  s_010eb4eadcebb8::t_05dca8d39e94c4 10
+src/tools/crypto-loan-flexible/postCryptoLoanFlexibleBorrow.ts
+  s_010eb4eadcebb8::t_920a28f8d511e1 10
+src/tools/crypto-loan-flexible/postCryptoLoanFlexibleRepay.ts
+  s_010eb4eadcebb8::t_694d187fbced9a 10
+src/tools/crypto-loan-flexible/postCryptoLoanFlexibleRepayCollateral.ts
+  s_010eb4eadcebb8::t_1d380448078023 10
+src/tools/crypto-loan-new/getCryptoLoanCommonAdjustmentHistory.ts
+  s_010eb4eadcebb8::t_69f52907dd13b3 10
+src/tools/crypto-loan-new/getCryptoLoanCommonLoanPositionList.ts
+  s_010eb4eadcebb8::t_eb77bb00b2cb50 1-16
+src/tools/crypto-loan-new/getCryptoLoanCommonMaxCollateralAmount.ts
+  s_010eb4eadcebb8::t_ed9121b974d499 10
+src/tools/crypto-loan-new/getCryptoLoanCommonPosition.ts
+  s_010eb4eadcebb8::t_2290017c2ef629 10
+src/tools/crypto-loan-new/getCryptoLoanCommonSupplyPosition.ts
+  s_010eb4eadcebb8::t_fcb2bf4ccdaf98 1-16
+src/tools/crypto-loan-new/index.ts
+  s_010eb4eadcebb8::t_52cc934ccc5ba5 5,8,10,17,20,22
+src/tools/crypto-loan-new/postCryptoLoanCommonAdjustLtv.ts
+  s_010eb4eadcebb8::t_f6c30caaaba2a4 10
+src/tools/crypto-loan-new/postCryptoLoanCommonLoanPosition.ts
+  s_010eb4eadcebb8::t_a7972c0fd7e7b2 1-21
+src/tools/crypto-loan-new/postCryptoLoanCommonMaxLoan.ts
+  s_010eb4eadcebb8::t_0e91971f3ab2c9 10
+src/tools/earn/editEarnAutoSavings.ts
+  s_010eb4eadcebb8::t_6cfe29d4393593 12
+src/tools/earn/getEarnHourlyYieldHistory.ts
+  s_010eb4eadcebb8::t_47dc19beec9cde 14
+src/tools/earn/getEarnOrderHistory.ts
+  s_010eb4eadcebb8::t_62acc5935ded5e 16
+src/tools/earn/getEarnYieldHistory.ts
+  s_010eb4eadcebb8::t_7ee9af772d5189 14
+src/tools/earnrwa/getRwaOrderList.ts
+  s_010eb4eadcebb8::t_af932c7007162c 16
+src/tools/earnrwa/placeRwaOrder.ts
+  s_010eb4eadcebb8::t_136a200999b4f2 15
+src/tools/earntoken/getTokenDailyYield.ts
+  s_010eb4eadcebb8::t_6fbc3562e445ed 14
+src/tools/earntoken/getTokenHourlyYield.ts
+  s_010eb4eadcebb8::t_1d300954209d02 14
+src/tools/earntoken/getTokenOrderList.ts
+  s_010eb4eadcebb8::t_5e0e7feb405778 17
+src/tools/fiat-convert/applyQuote.ts
+  s_010eb4eadcebb8::t_92ca00c5a0f082 15
+src/tools/fiat-convert/queryBalance.ts
+  s_010eb4eadcebb8::t_dea735b12e31cc 10
+src/tools/fiat-convert/queryTradeHistory.ts
+  s_010eb4eadcebb8::t_fd7a792e5b1c9c 10-11
+src/tools/fixedterm/getFixedTermOrder.ts
+  s_010eb4eadcebb8::t_c0da95444463db 16
+src/tools/holdtoearn/getHoldToEarnYieldHistory.ts
+  s_010eb4eadcebb8::t_97c027cea2b729 12
+src/tools/launchpool/getLaunchpoolProjectList.ts
+  s_010eb4eadcebb8::t_a697bc588a41fe 14
+src/tools/launchpool/getLaunchpoolUserActivityLog.ts
+  s_010eb4eadcebb8::t_a98ac1804d6f35 15-16
+src/tools/launchpool/getLaunchpoolUserHistory.ts
+  s_010eb4eadcebb8::t_065b4b6e8b892c 14-15
+src/tools/liquiditymining/getLiquidityMiningLiquidationRecords.ts
+  s_010eb4eadcebb8::t_51fda1eec70fef 14
+src/tools/liquiditymining/getLiquidityMiningOrders.ts
+  s_010eb4eadcebb8::t_aca826f4aca5ed 17
+src/tools/liquiditymining/getLiquidityMiningYieldRecords.ts
+  s_010eb4eadcebb8::t_e3266d89555076 14
+src/tools/liquiditymining/removeLiquidity.ts
+  s_010eb4eadcebb8::t_adba603bfb9952 14
+src/tools/market/getDeliveryPrice.ts
+  s_010eb4eadcebb8::t_66b931a9f41f7b 14
+src/tools/market/getFundingRateHistory.ts
+  s_010eb4eadcebb8::t_3f525ca805db56 14
+src/tools/market/getIndexPriceKline.ts
+  s_010eb4eadcebb8::t_d275b1c4ee8fd0 10,15
+src/tools/market/getInstrumentsInfo.ts
+  s_010eb4eadcebb8::t_776316909bbea4 14
+src/tools/market/getLongShortRatio.ts
+  s_010eb4eadcebb8::t_bc17453161f268 15
+src/tools/market/getMarkPriceKline.ts
+  s_010eb4eadcebb8::t_b56fc3538da9e7 10,15
+src/tools/market/getMarketKline.ts
+  s_010eb4eadcebb8::t_f405cb91ffaca0 10,15
+src/tools/market/getOpenInterest.ts
+  s_010eb4eadcebb8::t_d494b1ef163311 15
+src/tools/market/getOrderPriceLimit.ts
+  s_010eb4eadcebb8::t_e4393ac2ead517 10
+src/tools/market/getPremiumIndexPriceKline.ts
+  s_010eb4eadcebb8::t_e977a56cd5c127 10,15
+src/tools/position/getClosePosition.ts
+  s_010eb4eadcebb8::t_c188402d58a211 14
+src/tools/position/getClosedPnl.ts
+  s_010eb4eadcebb8::t_6aca43190f3f43 14
+src/tools/position/getMovePositionHistory.ts
+  s_010eb4eadcebb8::t_59ead6ed0a507f 16
+src/tools/position/getPositionInfo.ts
+  s_010eb4eadcebb8::t_b1aa33f6ae8e53 14
+src/tools/puzzle/getPuzzleProjectList.ts
+  s_010eb4eadcebb8::t_cb4b344847c698 14
+src/tools/referral/getReferralCommissionRecords.ts
+  s_010eb4eadcebb8::t_ca86c20886d316 13-14
+src/tools/referral/getReferralUserInvitations.ts
+  s_010eb4eadcebb8::t_7010a26460de19 10,13-14,28
+src/tools/rfq-trading/createQuote.ts
+  s_010eb4eadcebb8::t_cb60ce732aad67 12-13
+src/tools/rfq-trading/createRfq.ts
+  s_010eb4eadcebb8::t_76c43909fe55ad 12-13
+src/tools/rfq-trading/getPublicTrades.ts
+  s_010eb4eadcebb8::t_5b2b30697b3eb0 12
+src/tools/rfq-trading/getQuotes.ts
+  s_010eb4eadcebb8::t_af48719ee802c3 13,15
+src/tools/rfq-trading/getQuotesRealtime.ts
+  s_010eb4eadcebb8::t_0b43fc570e39c6 13
+src/tools/rfq-trading/getRfqs.ts
+  s_010eb4eadcebb8::t_a55e704bf3b4a8 12,14
+src/tools/rfq-trading/getRfqsRealtime.ts
+  s_010eb4eadcebb8::t_843255d7862b33 12
+src/tools/rfq-trading/getTradeHistory.ts
+  s_010eb4eadcebb8::t_1da7b88cb7a54e 14,16
+src/tools/spot-margin-trade-uta/queryFixedBorrowContracts.ts
+  s_010eb4eadcebb8::t_5323f99f7d50f1 13
+src/tools/spot-margin-trade-uta/queryFixedBorrowMarket.ts
+  s_010eb4eadcebb8::t_ad20ac9aa9d197 13-14
+src/tools/spot-margin-trade-uta/queryFixedBorrowOrders.ts
+  s_010eb4eadcebb8::t_a77f98ca3fdfb2 14
+src/tools/spot-margin-trade-uta/queryFixedBorrowPenaltyInterest.ts
+  s_010eb4eadcebb8::t_486e0eaebe45f7 12
+src/tools/spot-margin-uta/getIsolatedCollateralRatio.ts
+  s_010eb4eadcebb8::t_7dbef3c7104a71 1-16
+src/tools/spot-margin-uta/getIsolatedPositionTiers.ts
+  s_010eb4eadcebb8::t_fa5cbacf38d1fe 1-16
+src/tools/spot-margin-uta/index.ts
+  s_010eb4eadcebb8::t_0ccc262f01096c 3-4,11-12
+src/tools/spread-trading/getSpreadInstrumentsInfo.ts
+  s_010eb4eadcebb8::t_faf7bdd1f6de09 12
+src/tools/spread-trading/getSpreadOpenOrders.ts
+  s_010eb4eadcebb8::t_c2a31c73c34eb5 14
+src/tools/spread-trading/getSpreadOrderHistory.ts
+  s_010eb4eadcebb8::t_c6158e0df56ac4 16
+src/tools/spread-trading/getSpreadOrderbook.ts
+  s_010eb4eadcebb8::t_159e6ac8ab4f5e 11
+src/tools/spread-trading/getSpreadRecentTrades.ts
+  s_010eb4eadcebb8::t_3f4bb37a8c7f2e 11
+src/tools/spread-trading/getSpreadTradeHistory.ts
+  s_010eb4eadcebb8::t_5b93e903795e82 15
+src/tools/strategy/createChaseOrderStrategy.ts
+  s_010eb4eadcebb8::t_a70a423e7fcb46 19-21
+src/tools/strategy/createIcebergStrategy.ts
+  s_010eb4eadcebb8::t_4d9c7bf3941249 23-26
+src/tools/strategy/createPovStrategy.ts
+  s_010eb4eadcebb8::t_fe2caba3677d40 19-21
+src/tools/strategy/createTwapStrategy.ts
+  s_010eb4eadcebb8::t_3a61ff7942f3c7 16-17,22-24
+src/tools/strategy/queryStrategyList.ts
+  s_010eb4eadcebb8::t_115153caed4dd9 17
+src/tools/strategy/queryStrategyOrderList.ts
+  s_010eb4eadcebb8::t_54b98794012050 15
+src/tools/subscription/readMessages.ts
+  s_010eb4eadcebb8::t_9d48afabe18ab0 17
+src/tools/subscription/startSubscription.ts
+  s_010eb4eadcebb8::t_a1410c00f9a5bd 18,20
+src/tools/tax/batchCreateTaxReports.ts
+  s_010eb4eadcebb8::t_1df009a84eeb1a 14
+src/tools/tokensplash/getTokenSplashProjectList.ts
+  s_010eb4eadcebb8::t_59c1d1e5a3c456 14
+src/tools/trade/batchCreateOrders.ts
+  s_010eb4eadcebb8::t_038e0a14d7137c 11
+src/tools/trade/cancelOrder.ts
+  s_010eb4eadcebb8::t_152da1f69fad84 14
+src/tools/trade/createOrder.ts
+  s_010eb4eadcebb8::t_748bbdb2cfe735 12,21,25,43
+src/tools/trade/getOpenOrders.ts
+  s_010eb4eadcebb8::t_e247ef492e5bbc 16,18
+src/tools/trade/getOrderHistory.ts
+  s_010eb4eadcebb8::t_c44fdaea03a94c 16,20
+src/tools/trade/setDcp.ts
+  s_010eb4eadcebb8::t_8265080cb6b676 10
+src/tools/user/listSubAPIKeysV5.ts
+  s_010eb4eadcebb8::t_67a1c01d2cc7d3 11
+src/tools/user/queryEscrowSubMembersV5.ts
+  s_010eb4eadcebb8::t_bb4f9f2affc800 10-11
+src/tools/user/queryReferrals.ts
+  s_010eb4eadcebb8::t_fe9efa5685f6c9 11
+src/tools/user/querySubMembersV5.ts
+  s_010eb4eadcebb8::t_b7502a96a1ca05 10-11
+src/tools/websocket/subscribeAdlAlert.ts
+  s_010eb4eadcebb8::t_53ade4dbc3c0c1 11-12
+src/tools/websocket/subscribeDcp.ts
+  s_010eb4eadcebb8::t_59fe49e8f7d2b6 11-12
+src/tools/websocket/subscribeEarnDualAssets.ts
+  s_010eb4eadcebb8::t_180ee91e089df5 11-12
+src/tools/websocket/subscribeExecution.ts
+  s_010eb4eadcebb8::t_6dd92ac4c39fc7 11-12
+src/tools/websocket/subscribeExecutionFast.ts
+  s_010eb4eadcebb8::t_5bcd1b9259c624 11-12
+src/tools/websocket/subscribeGreeks.ts
+  s_010eb4eadcebb8::t_305c7bec4f5b9d 11-12
+src/tools/websocket/subscribeInsurance.ts
+  s_010eb4eadcebb8::t_2dbbadca21bca0 11-12
+src/tools/websocket/subscribeKline.ts
+  s_010eb4eadcebb8::t_7db1e56522d2b6 12-14
+src/tools/websocket/subscribeLiquidation.ts
+  s_010eb4eadcebb8::t_0d9c442528284c 11-13
+src/tools/websocket/subscribeOrder.ts
+  s_010eb4eadcebb8::t_061f0cb32a4cd5 11-12
+src/tools/websocket/subscribeOrderbook.ts
+  s_010eb4eadcebb8::t_8a873039e7cbbc 12-14
+src/tools/websocket/subscribePosition.ts
+  s_010eb4eadcebb8::t_8165dabf8c273c 11-12
+src/tools/websocket/subscribePriceLimit.ts
+  s_010eb4eadcebb8::t_97cd7b1ebcbcf2 11-13
+src/tools/websocket/subscribePublicTrade.ts
+  s_010eb4eadcebb8::t_a395f4daa3552a 11-13
+src/tools/websocket/subscribeRfqPublicTrades.ts
+  s_010eb4eadcebb8::t_31450ce4e3ab97 11-12
+src/tools/websocket/subscribeRfqQuotes.ts
+  s_010eb4eadcebb8::t_f5e3a49aaf9edf 11-12
+src/tools/websocket/subscribeRfqRfqs.ts
+  s_010eb4eadcebb8::t_9956a8afcdfee0 11-12
+src/tools/websocket/subscribeRfqTrades.ts
+  s_010eb4eadcebb8::t_4230bbb11c5d17 11-12
+src/tools/websocket/subscribeRpiOrderbook.ts
+  s_010eb4eadcebb8::t_78825e2269ee14 11-13
+src/tools/websocket/subscribeSpreadExecution.ts
+  s_010eb4eadcebb8::t_e9e147d608ec5c 11-12
+src/tools/websocket/subscribeSpreadOrder.ts
+  s_010eb4eadcebb8::t_74bad40369fbfc 11-12
+src/tools/websocket/subscribeSpreadOrderbook.ts
+  s_010eb4eadcebb8::t_0239e74ca148d6 11-12
+src/tools/websocket/subscribeSpreadPublicTrade.ts
+  s_010eb4eadcebb8::t_530f4e849fef31 11-12
+src/tools/websocket/subscribeSpreadTickers.ts
+  s_010eb4eadcebb8::t_8bf90a9d562f20 11-12
+src/tools/websocket/subscribeSystemStatus.ts
+  s_010eb4eadcebb8::t_27601ef32184f8 11-12
+src/tools/websocket/subscribeTickers.ts
+  s_010eb4eadcebb8::t_884712a9d86088 11-13
+src/tools/websocket/subscribeWallet.ts
+  s_010eb4eadcebb8::t_fb3282346d5d3b 11-12
+src/utils/rate-limiter.ts
+  s_b0b4af1512e53d::t_514d766e964c8d 30-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2-bit.2+419f699",
+  "base_commit_sha": "da1882af0ac0ed29f038c17a1c5fb3173ad4661b",
+  "prompts": {},
+  "sessions": {
+    "s_010eb4eadcebb8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29cdc-0e69-7551-b7db-2af18cfa53aa",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "paul.yang <paul.yang@bybit.com>"
+    },
+    "s_b0b4af1512e53d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "01a29cdc-0e69-7551-b7db-2af18cfa53aa",
+        "model": "unknown"
+      },
+      "human_author": "paul.yang <paul.yang@bybit.com>"
+    }
+  }
+}
