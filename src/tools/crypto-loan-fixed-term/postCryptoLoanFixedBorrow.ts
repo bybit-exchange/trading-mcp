@@ -21,6 +21,7 @@ export const postCryptoLoanFixedBorrow = {
   annotations: {"readOnlyHint":false,"destructiveHint":true,"openWorldHint":true},
   requiresApproval: true,
   approvalTarget: "/v5/crypto-loan-fixed/borrow",
+  defaultLoanPositionId: "1",
   handler: async (input: Record<string, unknown>, context: ToolExecutionContext = {}) => {
     return restClient.postAuth("/v5/crypto-loan-fixed/borrow", (({ confirm: _confirm, ...rest }) => rest)(input), context);
   },

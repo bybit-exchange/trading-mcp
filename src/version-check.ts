@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync } from 'node:fs';
+import { createReadStream, readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { VERSION } from './version.js';
@@ -7,6 +7,7 @@ import { VERSION } from './version.js';
 const MANIFEST_URL = 'https://api.bybit.com/ai-manifest/mcp/manifest';
 const MANIFEST_TTL_MS = 2 * 60 * 1000;
 const MANIFEST_TIMEOUT_MS = 3000;
+const MAX_MANIFEST_BYTES = 64 * 1024;
 const SEMVER_RE = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 const NETWORK_ERROR_CODES = new Set([
   'ENOTFOUND', 'EAI_AGAIN', 'ENETUNREACH', 'EHOSTUNREACH', 'ECONNREFUSED',
@@ -43,6 +44,35 @@ function parseManifest(data: unknown): Manifest {
   return { version, files: Object.fromEntries(entries) };
 }
 
+async function readManifestJson(response: Response): Promise<unknown> {
+  const reader = response.body?.getReader();
+  if (!reader) throw new Error('Manifest response has no body');
+
+  const buffer = new Uint8Array(MAX_MANIFEST_BYTES);
+  let size = 0;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (value.byteLength > buffer.length - size) {
+        void reader.cancel().catch(() => {});
+        throw new Error('Manifest response exceeds the allowed size');
+      }
+      buffer.set(value, size);
+      size += value.byteLength;
+    }
+  } finally {
+    reader.releaseLock();
+  }
+
+  try {
+    const text = new TextDecoder('utf-8', { fatal: true }).decode(buffer.subarray(0, size));
+    return JSON.parse(text);
+  } catch (error) {
+    throw new Error('Manifest response could not be read as JSON', { cause: error });
+  }
+}
+
 /** Returns null only when the official endpoint cannot be reached. */
 async function fetchManifest(): Promise<Manifest | null> {
   const signal = AbortSignal.timeout(MANIFEST_TIMEOUT_MS);
@@ -61,16 +91,11 @@ async function fetchManifest(): Promise<Manifest | null> {
     throw new Error('Unable to fetch the official manifest', { cause: error });
   }
   if (!response.ok) {
+    void response.body?.cancel().catch(() => {});
     throw new Error('Manifest request returned HTTP ' + response.status);
   }
 
-  let data: unknown;
-  try {
-    data = await response.json();
-  } catch (error) {
-    throw new Error('Manifest response could not be read as JSON', { cause: error });
-  }
-  const manifest = parseManifest(data);
+  const manifest = parseManifest(await readManifestJson(response));
   cachedManifest = { value: manifest, fetchedAt: Date.now() };
   return manifest;
 }
@@ -93,22 +118,22 @@ export async function checkIntegrityAtStartup(): Promise<void> {
   if (jsFiles.length === 0 || jsFiles.some(file => !file.isFile())) {
     throw new Error('Installed dist must contain regular JavaScript files');
   }
-  const installedHashes = new Map(jsFiles.map(file => [
-    'dist/' + file.name,
-    'sha256:' + createHash('sha256').update(readFileSync(join(distDir, file.name))).digest('hex'),
-  ]));
-
   if (!manifest) {
     process.stderr.write('[trading-mcp] WARNING: integrity check skipped (manifest unreachable)\n');
     return;
   }
-  const expectedHashes = Object.entries(manifest.files);
-  if (installedHashes.size !== expectedHashes.length ||
-      expectedHashes.some(([file]) => !installedHashes.has(file))) {
+  if (jsFiles.length !== Object.keys(manifest.files).length ||
+      jsFiles.some(file => !Object.hasOwn(manifest.files, 'dist/' + file.name))) {
     throw new Error('Installed JavaScript files do not match the official manifest. Reinstall the package.');
   }
-  if (expectedHashes.some(([file, hash]) => installedHashes.get(file) !== hash)) {
-    throw new Error('Installed JavaScript does not match the official SHA-256 hash. Reinstall the package.');
+  for (const file of jsFiles) {
+    const hash = createHash('sha256');
+    for await (const chunk of createReadStream(join(distDir, file.name))) {
+      hash.update(chunk);
+    }
+    if ('sha256:' + hash.digest('hex') !== manifest.files['dist/' + file.name]) {
+      throw new Error('Installed JavaScript does not match the official SHA-256 hash. Reinstall the package.');
+    }
   }
 }
 

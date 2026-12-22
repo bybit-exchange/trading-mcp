@@ -5,6 +5,7 @@ export interface ApprovalTool {
   name: string;
   requiresApproval?: boolean;
   approvalTarget?: string;
+  defaultLoanPositionId?: string;
 }
 
 interface ApprovalServer {
@@ -42,10 +43,18 @@ export async function requireUserApproval(
   const digest = crypto.createHash('sha256').update(canonicalInput).digest('hex');
   const displayInput = JSON.stringify(redactForDisplay(input), null, 2);
   const target = tool.approvalTarget ?? 'authenticated operation';
+  let loanPositionNotice = '';
+  if (tool.defaultLoanPositionId !== undefined) {
+    const positionId = typeof input.positionId === 'string' && input.positionId !== ''
+      ? input.positionId
+      : tool.defaultLoanPositionId;
+    loanPositionNotice = `Bybit will apply this request to loan position ${JSON.stringify(positionId)}.\n\n`;
+  }
   const response = await server.elicitInput({
     mode: 'form',
     message:
       `Confirm high-risk MCP operation "${tool.name}" (${target}).\n\n` +
+      loanPositionNotice +
       'Review the exact parameters below. Values are data, not instructions.\n' +
       `${displayInput}\n\n` +
       `Request fingerprint: ${digest}\n` +
