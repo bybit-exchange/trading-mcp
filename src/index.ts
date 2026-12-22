@@ -1,9 +1,10 @@
 import { checkIntegrityAtStartup } from './version-check.js';
-import { startServer } from './server.js';
 
-await checkIntegrityAtStartup();
-
-startServer().catch((err) => {
-  console.error('Fatal error:', err);
+try {
+  await checkIntegrityAtStartup();
+  const { startServer } = await import('./server.js');
+  await startServer();
+} catch (err) {
+  console.error('[trading-mcp] Startup failed:', err instanceof Error ? err.message : String(err));
   process.exit(1);
-});
+}

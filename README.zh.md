@@ -5,10 +5,10 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Node.js 20.6+](https://img.shields.io/badge/node-20.6+-blue.svg)](https://nodejs.org/)
 [![MCP](https://img.shields.io/badge/MCP-compatible-purple.svg)](https://modelcontextprotocol.io)
-[![Tools](https://img.shields.io/badge/Tools-404-orange.svg)](#-工具分类)
+[![Tools](https://img.shields.io/badge/Tools-409-orange.svg)](#-工具分类)
 [![Bybit V5 API](https://img.shields.io/badge/Bybit-V5%20API-green.svg)](https://bybit-exchange.github.io/docs/v5/intro)
 
-**生产就绪的 Bybit MCP 服务器 — 404 个工具，覆盖行情数据、交易下单、仓位管理、账户管理、资产查询、借贷、理财、邀请返佣查询、税务报告和 WebSocket 实时推送**
+**生产就绪的 Bybit MCP 服务器 — 409 个工具，覆盖行情数据、交易下单、仓位管理、账户管理、资产查询、借贷、理财、邀请返佣查询、税务报告和 WebSocket 实时推送**
 
 [快速开始](#-快速开始) •
 [功能特性](#-功能特性) •
@@ -29,7 +29,7 @@ Bybit MCP 服务器让 **Claude**、**Cursor**、**VS Code** 等支持 MCP 协�
 
 ### 为什么选择 Bybit MCP？
 
-- **完整的 V5 覆盖** — 404 个工具，涵盖行情、交易、仓位、账户、资产、借贷、理财、邀请返佣、税务报告、跟单、WebSocket 和 WS 交易等类别
+- **完整的 V5 覆盖** — 409 个工具，涵盖行情、交易、仓位、账户、资产、借贷、理财、邀请返佣、税务报告、跟单、WebSocket 和 WS 交易等类别
 - **Bybit Card 查询** — 查看个人卡片、消费与 ATM 限额，以及卡片资产记录
 - **邀请返佣查询** — 查看活动奖励规则、本人邀请身份、邀请记录和返佣记录
 - **Launchpool 质押** — 经客户端审批后质押或赎回资金，查询池限额、年化收益率和个人持仓
@@ -371,9 +371,9 @@ RSA 模式（自生成 API Key）：
 | `copy-trading-classic` | 是 | 2 | 经典跟单：推荐榜单、创建跟单绑定 |
 | `copy-trading-tradfi` | 是 | 2 | TradFi 跟单（MT5）：推荐榜单、创建跟单绑定 |
 | `strategy` | 是 | 7 | TWAP、追价、冰山与 POV 策略，按数量或金额下单，现货 POV，冰山最多拆分 200 笔子单，列表查询与停止 |
-| `spot-margin-uta` | 是 | 4 | 现货杠杆（UTA）行情数据：VIP 保证金数据、分层抵押率、历史利率、仓位档位 |
+| `spot-margin-uta` | 混合 | 6 | 现货杠杆（UTA）行情数据：VIP 保证金数据、分层抵押率、历史利率、仓位档位、逐仓抵押率与仓位档位（测试网） |
 | `spot-margin-trade-uta` | 混合 | 20 | 现货杠杆（UTA）交易：切换模式、设置杠杆、交易状态、最大可借、币种状态、可还款额度、定时自动还款模式与交易自动还款开关（查询/设置）、定期借贷（借款/续期、行情/订单/合约、罚息记录、借款订单取消）、借贷负债，以及定期/活期可借额度 |
-| `crypto-loan-new` | 混合 | 7 | 质押借币（通用）：可借与抵押品数据、最大抵押额、最大可借、调整 LTV、持仓、调整历史 |
+| `crypto-loan-new` | 混合 | 10 | 质押借币（通用）：可借与抵押品数据、最大抵押额、最大可借、调整 LTV、借款仓位查询与管理、出借持仓、调整历史 |
 | `crypto-loan-flexible` | 是 | 7 | 活期质押借币：借款、还款、抵押品还款、进行中币种、借款与还款历史、可借库存查询 |
 | `crypto-loan-fixed-term` | 是 | 16 | 定期质押借币：借款/出借报价、下借款/出借单、取消订单、合约与订单信息、全额还款、抵押品还款、续期（含续期信息）、还款历史、可借库存查询 |
 | `institutional-loan` | 混合 | 2 | 机构借贷：借贷产品信息查询、对冲产品 coin delta 数量查询 |
@@ -398,7 +398,7 @@ RSA 模式（自生成 API Key）：
 | `wstrade` | 是 | 6 | WebSocket 交易操作（/v5/trade 端点）：下单、撤单、改单、批量下单、批量撤单、批量改单 |
 | `subscription` | 是 | 4 | WebSocket 订阅生命周期管理：启动/停止订阅、列出活跃订阅、读取缓冲消息 |
 
-**合计：404 个工具**
+**合计：409 个工具**
 
 ---
 
@@ -457,6 +457,10 @@ WebSocket 工具与 MCP 的请求/响应模型兼容：
 ---
 
 ## 常见问题
+
+### 启动完整性检查
+
+服务器启动时对照 Bybit 官方清单校验安装包中的 JavaScript 文件。清单请求返回 HTTP 错误、清单格式无效，或文件校验不一致时，服务器会停止启动。网络无法连接到清单服务时，服务器会记录告警，并在未比对哈希的情况下继续启动。
 
 ### MCP 服务器未加载 / "No MCP servers configured"
 

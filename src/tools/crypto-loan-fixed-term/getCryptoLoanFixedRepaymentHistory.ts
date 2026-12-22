@@ -7,6 +7,7 @@ export const getCryptoLoanFixedRepaymentHistory = {
   name: 'getCryptoLoanFixedRepaymentHistory',
   description: "Query loan repayment records.\n\n**Rate limit:** 5 requests per UID",
   inputSchema: z.object({
+    positionId: z.string().optional(),
     repayId: z.string().optional(),
     loanCurrency: z.string().optional(),
     limit: z.number().int().optional(),

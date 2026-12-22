@@ -18,7 +18,7 @@ export const createComboBot = {
     source: z.enum(["0", "1", "2"]).optional(),
     block_source: z.enum(["0", "1", "2", "3", "4"]).optional(),
     create_type: z.enum(["0", "1", "2", "3"]).optional(),
-    followed_bot_id: z.union([z.string().regex(/^[0-9]+$/), z.number().int().safe()]).transform((v) => String(v)).default(0).optional(),
+    followed_bot_id: z.union([z.string().regex(/^[0-9]+$/), z.number().int().safe()]).meta({ default: 0 }).transform((v) => String(v)).optional(),
     init_bonus: z.string().optional(),
     trailing_stop_percent: z.string().optional(),
     channel: z.string().optional(),

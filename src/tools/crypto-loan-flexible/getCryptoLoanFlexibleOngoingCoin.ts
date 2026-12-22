@@ -7,6 +7,7 @@ export const getCryptoLoanFlexibleOngoingCoin = {
   name: 'getCryptoLoanFlexibleOngoingCoin',
   description: "Query current flexible borrow positions by currency.\n\n**Features:**\n- View current debt and interest\n- Check hourly interest rate\n- Monitor accrued interest\n- Rate limit: 5 requests per UID\n\n**Use Cases:**\n- Check current debt amount\n- Monitor interest accumulation\n- Calculate repayment amount needed",
   inputSchema: z.object({
+    positionId: z.string().optional(),
     loanCurrency: z.string().optional(),
   }),
   annotations: {"readOnlyHint":true,"openWorldHint":true},

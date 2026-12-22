@@ -15,9 +15,9 @@ export const startSubscription = {
       .describe('WS 端点分类'),
     topic: z.string()
       .describe('完整 topic 字符串，如 "orderbook.50.BTCUSDT" 或 "execution.linear"'),
-    requiresAuth: z.boolean().default(false).optional()
+    requiresAuth: z.boolean().optional().meta({ default: false })
       .describe('私有频道（execution、order、position、wallet 等）设为 true'),
-    maxMessages: z.number().int().min(1).max(5000).default(500).optional()
+    maxMessages: z.number().int().min(1).max(5000).optional().meta({ default: 500 })
       .describe('单个订阅的消息缓冲上限，超出时丢弃最旧的消息（默认 500）'),
   }),
   annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },

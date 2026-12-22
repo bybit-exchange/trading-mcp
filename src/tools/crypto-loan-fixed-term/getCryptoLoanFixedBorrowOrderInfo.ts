@@ -7,6 +7,7 @@ export const getCryptoLoanFixedBorrowOrderInfo = {
   name: 'getCryptoLoanFixedBorrowOrderInfo',
   description: "Query borrow order details and history.\n\n**Rate limit:** 5 requests per UID",
   inputSchema: z.object({
+    positionId: z.string().optional(),
     orderId: z.string().optional(),
     orderCurrency: z.string().optional(),
     state: z.string().optional(),

@@ -5,10 +5,10 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Node.js 20.6+](https://img.shields.io/badge/node-20.6+-blue.svg)](https://nodejs.org/)
 [![MCP](https://img.shields.io/badge/MCP-compatible-purple.svg)](https://modelcontextprotocol.io)
-[![Tools](https://img.shields.io/badge/Tools-404-orange.svg)](#-available-tool-categories)
+[![Tools](https://img.shields.io/badge/Tools-409-orange.svg)](#-available-tool-categories)
 [![Bybit V5 API](https://img.shields.io/badge/Bybit-V5%20API-green.svg)](https://bybit-exchange.github.io/docs/v5/intro)
 
-**A production-ready MCP server for Bybit — 404 tools covering market data, trading, positions, account management, assets, loans, earn products, referral queries, tax reports, and real-time WebSocket streams**
+**A production-ready MCP server for Bybit — 409 tools covering market data, trading, positions, account management, assets, loans, earn products, referral queries, tax reports, and real-time WebSocket streams**
 
 [Quick Start](#-quick-start) •
 [Features](#-features) •
@@ -29,7 +29,7 @@ Bybit MCP Server enables AI assistants like **Claude**, **Cursor**, **VS Code**,
 
 ### Why Bybit MCP?
 
-- **Complete V5 Coverage** — 404 tools across market data, trading, positions, account, asset, loans, earn, referrals, tax reports, copy trading, WebSocket, and WS-trade categories
+- **Complete V5 Coverage** — 409 tools across market data, trading, positions, account, asset, loans, earn, referrals, tax reports, copy trading, WebSocket, and WS-trade categories
 - **Bybit Card Queries** — View your cards, spending and ATM limits, and card asset records
 - **Referral Queries** — View campaign reward rules, your referral identity, invitations, and commission records
 - **Launchpool Staking** — Stake and redeem pool funds with client approval, inspect pool limits, APRs, and personal positions
@@ -371,9 +371,9 @@ Run **Developer: Reload Window** from the Command Palette (`Cmd+Shift+P` / `Ctrl
 | `copy-trading-classic` | Yes | 2 | Classic copy trading: recommended leader leaderboard, create follower binding |
 | `copy-trading-tradfi` | Yes | 2 | TradFi copy trading (MT5): recommended provider leaderboard, create follower binding |
 | `strategy` | Yes | 7 | TWAP, Chase Limit, Iceberg and POV strategies, quantity or value sizing, spot POV, up to 200 Iceberg child orders, lists and stops |
-| `spot-margin-uta` | Yes | 4 | Spot margin (UTA) market data: VIP margin data, tiered collateral ratio, historical interest rate, position tiers |
+| `spot-margin-uta` | Mixed | 6 | Spot margin (UTA) market data: VIP margin data, tiered collateral ratio, historical interest rate, position tiers, and isolated collateral ratios and position tiers (Testnet) |
 | `spot-margin-trade-uta` | Mixed | 20 | UTA spot margin trading: switch mode, set leverage, trade state, max borrowable, coin state, repayment-available amount, scheduled auto-repay mode and trade auto-repayment switch (query/set), fixed-term borrow/renew with market/orders/contracts, penalty interest records, borrow order cancellation, borrow liability, and fixed/flexible available inventory |
-| `crypto-loan-new` | Mixed | 7 | Crypto loan (common): loanable & collateral data, max collateral amount, max loan, adjust LTV, positions, adjustment history |
+| `crypto-loan-new` | Mixed | 10 | Crypto loan (common): loanable & collateral data, max collateral amount, max loan, adjust LTV, list and manage loan positions, supply positions, adjustment history |
 | `crypto-loan-flexible` | Yes | 7 | Flexible crypto loan: borrow, repay, repay with collateral, ongoing coins, borrow and repayment history, available inventory |
 | `crypto-loan-fixed-term` | Yes | 16 | Fixed-term crypto loan: borrow/supply order quotes, place borrow/supply, cancel orders, contract & order info, fully repay, repay with collateral, renew (with renew info), repayment history, available inventory |
 | `institutional-loan` | Mixed | 2 | Institutional lending product info, hedge product coin delta amount |
@@ -398,7 +398,7 @@ Run **Developer: Reload Window** from the Command Palette (`Cmd+Shift+P` / `Ctrl
 | `wstrade` | Yes | 6 | WebSocket trade operations via /v5/trade: place order, cancel order, amend order, batch place, batch cancel, batch amend |
 | `subscription` | Yes | 4 | WebSocket subscription lifecycle: start/stop a subscription, list active subscriptions, read buffered messages |
 
-**Total: 404 tools**
+**Total: 409 tools**
 
 ---
 
@@ -457,6 +457,10 @@ This makes real-time data accessible in a single tool call without managing pers
 ---
 
 ## Troubleshooting
+
+### Startup integrity check
+
+The server checks the installed JavaScript files against the official Bybit manifest at startup. It stops if the manifest returns an HTTP error, is invalid, or differs from the installed package. If the manifest endpoint is unreachable over the network, the server logs a warning and starts without comparing the hashes.
 
 ### MCP Server Not Loading / "No MCP servers configured"
 

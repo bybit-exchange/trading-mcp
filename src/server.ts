@@ -4,8 +4,7 @@ import {
   ListToolsRequestSchema,
   CallToolRequestSchema,
 } from '@modelcontextprotocol/sdk/types.js';
-import { zodToJsonSchema } from 'zod-to-json-schema';
-import { ZodError, type ZodTypeAny } from 'zod';
+import { z, ZodError, type ZodType } from 'zod';
 import { checkVersionForTool } from './version-check.js';
 import { resolveSignConfig } from './utils/auth.js';
 import { subscriptionTools } from './tools/subscription/index.js';
@@ -18,7 +17,7 @@ import type { ToolExecutionContext } from './utils/tool-context.js';
 let allTools: Array<{
   name: string;
   description: string;
-  inputSchema: ZodTypeAny;
+  inputSchema: ZodType<Record<string, unknown>>;
   /** MCP tool annotations (readOnlyHint/destructiveHint/openWorldHint) baked in by the generator. */
   annotations?: Record<string, boolean>;
   /** Generator-derived security metadata; unlike annotations this is enforced by this server. */
@@ -43,7 +42,7 @@ allTools = [
 
 export async function startServer(): Promise<void> {
   const server = new Server(
-    { name: 'trading-mcp', version: '2.2.1' },
+    { name: 'trading-mcp', version: '2.2.2' },
     { capabilities: { tools: {} } },
   );
 
@@ -51,7 +50,7 @@ export async function startServer(): Promise<void> {
     tools: allTools.map((tool) => ({
       name: tool.name,
       description: tool.description,
-      inputSchema: zodToJsonSchema(tool.inputSchema, { target: 'openApi3' }),
+      inputSchema: z.toJSONSchema(tool.inputSchema, { target: 'openapi-3.0', io: 'input' }),
       // Pass through generator-baked annotations. These are hints only; a host must choose to
       // honor them. Omitted for hand-written tools that don't declare any.
       ...(tool.annotations ? { annotations: tool.annotations } : {}),
@@ -91,7 +90,7 @@ export async function startServer(): Promise<void> {
     } catch (err) {
       const msg =
         err instanceof ZodError
-          ? `Validation error: ${err.errors.map((e) => `${e.path.join('.') || 'input'}: ${e.message}`).join('; ')}`
+          ? `Validation error: ${err.issues.map((e) => `${e.path.join('.') || 'input'}: ${e.message}`).join('; ')}`
           : `Error: ${(err as Error).message}`;
       return {
         content: [{ type: 'text', text: msg }],

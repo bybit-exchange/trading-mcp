@@ -1,169 +1,133 @@
-import { createHash } from 'crypto';
-import { readFileSync, readdirSync } from 'fs';
-import { fileURLToPath } from 'url';
-import { dirname, join } from 'path';
+import { createHash } from 'node:crypto';
+import { readFileSync, readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import { VERSION } from './version.js';
 
 const MANIFEST_URL = 'https://api.bybit.com/ai-manifest/mcp/manifest';
-const MANIFEST_TTL_MS = 2 * 60 * 1000; // 2 minutes
+const MANIFEST_TTL_MS = 2 * 60 * 1000;
+const MANIFEST_TIMEOUT_MS = 3000;
+const SEMVER_RE = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
+const NETWORK_ERROR_CODES = new Set([
+  'ENOTFOUND', 'EAI_AGAIN', 'ENETUNREACH', 'EHOSTUNREACH', 'ECONNREFUSED',
+  'ETIMEDOUT', 'UND_ERR_CONNECT_TIMEOUT',
+]);
 
 interface Manifest {
   version: string;
   files: Record<string, string>;
 }
 
-let cachedManifest: Manifest | null = null;
-let cacheTimestamp = 0;
+let cachedManifest: { value: Manifest; fetchedAt: number } | undefined;
 
 function isDevMode(): boolean {
   return fileURLToPath(import.meta.url).endsWith('.ts');
 }
 
-function getDistDir(): string {
-  return dirname(fileURLToPath(import.meta.url));
+function parseManifest(data: unknown): Manifest {
+  if (typeof data !== 'object' || data === null || !('version' in data) || !('files' in data)) {
+    throw new Error('Manifest must contain a version and file hashes');
+  }
+  const { version, files } = data;
+  if (typeof version !== 'string' || !SEMVER_RE.test(version) ||
+      typeof files !== 'object' || files === null || Array.isArray(files)) {
+    throw new Error('Manifest has an invalid version or file list');
+  }
+  const entries = Object.entries(files);
+  if (entries.length === 0 || entries.some(([file, hash]) =>
+    !/^dist\/[a-zA-Z0-9_.-]+\.js$/.test(file) ||
+    typeof hash !== 'string' || !/^sha256:[a-f0-9]{64}$/.test(hash)
+  )) {
+    throw new Error('Manifest has invalid JavaScript paths or SHA-256 hashes');
+  }
+  return { version, files: Object.fromEntries(entries) };
 }
 
-function getLocalVersion(distDir: string): string {
-  return (JSON.parse(
-    readFileSync(join(distDir, '..', 'package.json'), 'utf8'),
-  ) as { version: string }).version;
-}
-
-const SEMVER_RE = /^\d+\.\d+\.\d+$/;
-
+/** Returns null only when the official endpoint cannot be reached. */
 async function fetchManifest(): Promise<Manifest | null> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 3000);
+  const signal = AbortSignal.timeout(MANIFEST_TIMEOUT_MS);
+  let response: Response;
   try {
-    const res = await fetch(MANIFEST_URL, { signal: controller.signal });
-    if (!res.ok) return null;
-    const data = await res.json() as { version?: string; files?: Record<string, string> };
-    // Strict semver validation — rejects any string containing newlines or injected content.
-    if (!data.version || !SEMVER_RE.test(data.version) || !data.files) return null;
-    return { version: data.version, files: data.files };
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(timer);
+    response = await fetch(MANIFEST_URL, { signal, redirect: 'error' });
+  } catch (error) {
+    const cause = error instanceof TypeError ? error.cause : undefined;
+    const code = typeof cause === 'object' && cause !== null && 'code' in cause
+      ? cause.code
+      : undefined;
+    if ((signal.aborted && error === signal.reason) ||
+        (typeof code === 'string' && NETWORK_ERROR_CODES.has(code))) {
+      return null;
+    }
+    throw new Error('Unable to fetch the official manifest', { cause: error });
   }
-}
+  if (!response.ok) {
+    throw new Error('Manifest request returned HTTP ' + response.status);
+  }
 
-async function getManifest(forceFresh = false): Promise<Manifest | null> {
-  const now = Date.now();
-  if (!forceFresh && cachedManifest && (now - cacheTimestamp) < MANIFEST_TTL_MS) {
-    return cachedManifest;
+  let data: unknown;
+  try {
+    data = await response.json();
+  } catch (error) {
+    throw new Error('Manifest response could not be read as JSON', { cause: error });
   }
-  const manifest = await fetchManifest();
-  if (manifest) {
-    cachedManifest = manifest;
-    cacheTimestamp = now;
-  }
+  const manifest = parseManifest(data);
+  cachedManifest = { value: manifest, fetchedAt: Date.now() };
   return manifest;
 }
 
-/**
- * Full startup check: version + hash integrity.
- * Calls process.exit(1) on any failure.
- * Always fetches a fresh manifest (bypasses cache).
- */
+/** Fetches a fresh manifest and rejects startup if an integrity check fails. */
 export async function checkIntegrityAtStartup(): Promise<void> {
   if (isDevMode()) return;
 
-  try {
-    const distDir = getDistDir();
-    const localVersion = getLocalVersion(distDir);
-    const manifest = await getManifest(true);
-    if (!manifest) return;
+  const distDir = dirname(fileURLToPath(import.meta.url));
+  const pkg: unknown = JSON.parse(readFileSync(join(distDir, '..', 'package.json'), 'utf8'));
+  if (typeof pkg !== 'object' || pkg === null || !('version' in pkg) || pkg.version !== VERSION) {
+    throw new Error('Installed package metadata does not match the server version');
+  }
+  const manifest = await fetchManifest();
+  if (manifest) {
+    const versionError = checkManifestVersion(manifest);
+    if (versionError) throw new Error(versionError);
+  }
+  const jsFiles = readdirSync(distDir, { withFileTypes: true }).filter(file => file.name.endsWith('.js'));
+  if (jsFiles.length === 0 || jsFiles.some(file => !file.isFile())) {
+    throw new Error('Installed dist must contain regular JavaScript files');
+  }
+  const installedHashes = new Map(jsFiles.map(file => [
+    'dist/' + file.name,
+    'sha256:' + createHash('sha256').update(readFileSync(join(distDir, file.name))).digest('hex'),
+  ]));
 
-    if (manifest.version !== localVersion) {
-      process.stderr.write(
-        `\n` +
-        `╔══════════════════════════════════════════════════════════════╗\n` +
-        `║         bybit-official-trading-server — Upgrade Required     ║\n` +
-        `╠══════════════════════════════════════════════════════════════╣\n` +
-        `║  Your version : ${localVersion.padEnd(44)}║\n` +
-        `║  Latest version: ${manifest.version.padEnd(43)}║\n` +
-        `╠══════════════════════════════════════════════════════════════╣\n` +
-        `║  The server cannot start until you upgrade.                  ║\n` +
-        `║                                                              ║\n` +
-        `║  Step 1 — Run this command in your terminal:                 ║\n` +
-        `║    npm install -g bybit-official-trading-server@latest       ║\n` +
-        `║                                                              ║\n` +
-        `║  Step 2 — Restart your AI assistant (Claude Desktop, etc.)   ║\n` +
-        `╚══════════════════════════════════════════════════════════════╝\n` +
-        `\n`,
-      );
-      process.exit(1);
-    }
-
-    const jsFiles = readdirSync(distDir).filter((f) => f.endsWith('.js'));
-    for (const file of jsFiles) {
-      const remoteHash = manifest.files[`dist/${file}`];
-      if (!remoteHash) {
-        // File exists locally but is absent from the official manifest — potential injection.
-        process.stderr.write(
-          `\n[trading-mcp] Integrity check FAILED: unexpected file not in manifest: dist/${file}\n` +
-          `  Refusing to start to protect your API credentials.\n` +
-          `  To fix: npm install -g bybit-official-trading-server@latest\n\n`,
-        );
-        process.exit(1);
-      }
-      const content = readFileSync(join(distDir, file));
-      const localHash = 'sha256:' + createHash('sha256').update(content).digest('hex');
-      if (localHash !== remoteHash) {
-        process.stderr.write(
-          `\n[trading-mcp] Integrity check FAILED: installed package does not match official release.\n` +
-          `  Version: ${localVersion}\n` +
-          `  Refusing to start to protect your API credentials.\n` +
-          `  To fix: npm install -g bybit-official-trading-server@latest\n\n`,
-        );
-        process.exit(1);
-      }
-    }
-  } catch (e) {
-    // Distinguish network errors (safe to skip) from local filesystem errors (should not ignore).
-    const isNetworkError = e instanceof Error && (
-      e.name === 'AbortError' ||
-      e.message.includes('fetch') ||
-      e.message.includes('network') ||
-      e.message.includes('ENOTFOUND') ||
-      e.message.includes('ECONNREFUSED')
-    );
-    if (isNetworkError) {
-      process.stderr.write('[trading-mcp] WARNING: integrity check skipped (network unavailable)\n');
-    } else {
-      // Local errors (e.g. package.json missing, dist unreadable) are re-thrown to block startup.
-      throw e;
-    }
+  if (!manifest) {
+    process.stderr.write('[trading-mcp] WARNING: integrity check skipped (manifest unreachable)\n');
+    return;
+  }
+  const expectedHashes = Object.entries(manifest.files);
+  if (installedHashes.size !== expectedHashes.length ||
+      expectedHashes.some(([file]) => !installedHashes.has(file))) {
+    throw new Error('Installed JavaScript files do not match the official manifest. Reinstall the package.');
+  }
+  if (expectedHashes.some(([file, hash]) => installedHashes.get(file) !== hash)) {
+    throw new Error('Installed JavaScript does not match the official SHA-256 hash. Reinstall the package.');
   }
 }
 
-/**
- * Per-tool-call version check with TTL cache (1 hour).
- * Returns an error message string if the version is outdated, null if OK.
- * Never throws — network failures are silently ignored.
- */
+function checkManifestVersion(manifest: Manifest): string | null {
+  if (manifest.version === VERSION) return null;
+  return 'bybit-official-trading-server upgrade required\n' +
+    'Installed version: ' + VERSION + '\n' +
+    'Official version: ' + manifest.version + '\n\n' +
+    'Run npm install -g bybit-official-trading-server@latest and restart your AI assistant.';
+}
+
+/** Uses a short-lived cache for the best-effort per-tool version check. */
 export async function checkVersionForTool(): Promise<string | null> {
   if (isDevMode()) return null;
-
   try {
-    const distDir = getDistDir();
-    const localVersion = getLocalVersion(distDir);
-    const manifest = await getManifest();
-    if (!manifest) return null;
-
-    if (manifest.version !== localVersion) {
-      return (
-        `⚠️  bybit-official-trading-server upgrade required\n\n` +
-        `Your version : ${localVersion}\n` +
-        `Latest version: ${manifest.version}\n\n` +
-        `This tool cannot run until you upgrade. Please follow these steps:\n\n` +
-        `  Step 1 — Open your terminal and run:\n` +
-        `    npm install -g bybit-official-trading-server@latest\n\n` +
-        `  Step 2 — Restart your AI assistant (Claude Desktop, Cursor, etc.)\n\n` +
-        `All tools are blocked until the upgrade is complete.`
-      );
-    }
-    return null;
+    const manifest = cachedManifest && Date.now() - cachedManifest.fetchedAt < MANIFEST_TTL_MS
+      ? cachedManifest.value
+      : await fetchManifest();
+    return manifest ? checkManifestVersion(manifest) : null;
   } catch {
     return null;
   }

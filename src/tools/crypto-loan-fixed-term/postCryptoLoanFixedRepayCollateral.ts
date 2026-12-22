@@ -7,6 +7,7 @@ export const postCryptoLoanFixedRepayCollateral = {
   name: 'postCryptoLoanFixedRepayCollateral',
   description: "Repay loan by converting collateral to loan currency.\n\n**Rate limit:** 1 request per UID",
   inputSchema: z.object({
+    positionId: z.string().optional().meta({ default: "1" }),
     loanId: z.number().int(),
     loanCurrency: z.string(),
     collateralCoin: z.string(),

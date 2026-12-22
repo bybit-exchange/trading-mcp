@@ -12,8 +12,8 @@ export const getLaunchpoolUserActivityLog = {
     status: z.number().int().min(0).max(2).optional(),
     startTime: z.string().optional(),
     endTime: z.string().optional(),
-    pageSize: z.number().int().min(1).max(10).default(10).optional(),
-    current: z.number().int().min(1).max(100).default(1).optional(),
+    pageSize: z.number().int().min(1).max(10).optional().meta({ default: 10 }),
+    current: z.number().int().min(1).max(100).optional().meta({ default: 1 }),
   }),
   annotations: {"readOnlyHint":true,"openWorldHint":true},
   handler: async (input: Record<string, unknown>, context: ToolExecutionContext = {}) => {
