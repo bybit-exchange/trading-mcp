@@ -9,7 +9,7 @@ export const queryFixedBorrowPenaltyInterest = {
   inputSchema: z.object({
     orderId: z.string().optional(),
     orderCurrency: z.string().optional(),
-    limit: z.string().regex(/^(100|[1-9][0-9]?)$/).default("10").optional(),
+    limit: z.string().regex(/^(100|[1-9][0-9]?)$/).optional().meta({ default: "10" }),
     cursor: z.string().optional(),
   }),
   annotations: {"readOnlyHint":true,"openWorldHint":true},

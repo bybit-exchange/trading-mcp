@@ -25,8 +25,8 @@ export const queryCardAssetRecords = {
     'Do not ask the user for `uid` or `pan6` — they are not exposed.',
   inputSchema: z.object({
     statusCode: z.enum(['0', '1', '2']).optional(),
-    limit: z.number().int().min(1).max(500).default(100).optional(),
-    page: z.number().int().min(1).default(1).optional(),
+    limit: z.number().int().min(1).max(500).optional().meta({ default: 100 }),
+    page: z.number().int().min(1).optional().meta({ default: 1 }),
     pan4: z.string().optional(),
     createBeginTime: z.number().int().optional(),
     createEndTime: z.number().int().optional(),

@@ -14,7 +14,7 @@ export const readMessages = {
       .describe('由 startSubscription 返回的订阅 ID'),
     limit: z.number().int().min(1).optional()
       .describe('最多返回最近 N 条消息；不填则返回全部缓冲消息'),
-    clearAfterRead: z.boolean().default(true).optional()
+    clearAfterRead: z.boolean().optional().meta({ default: true })
       .describe('读取后是否清空缓冲区（默认 true）'),
   }),
   annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },

@@ -7,6 +7,7 @@ export const postCryptoLoanFixedRepayCollateral = {
   name: 'postCryptoLoanFixedRepayCollateral',
   description: "Repay loan by converting collateral to loan currency.\n\n**Rate limit:** 1 request per UID",
   inputSchema: z.object({
+    positionId: z.string().optional().meta({ default: "1" }),
     loanId: z.number().int(),
     loanCurrency: z.string(),
     collateralCoin: z.string(),
@@ -16,6 +17,7 @@ export const postCryptoLoanFixedRepayCollateral = {
   annotations: {"readOnlyHint":false,"destructiveHint":true,"openWorldHint":true},
   requiresApproval: true,
   approvalTarget: "/v5/crypto-loan-fixed/repay-collateral",
+  defaultLoanPositionId: "1",
   handler: async (input: Record<string, unknown>, context: ToolExecutionContext = {}) => {
     return restClient.postAuth("/v5/crypto-loan-fixed/repay-collateral", (({ confirm: _confirm, ...rest }) => rest)(input), context);
   },

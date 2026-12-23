@@ -7,6 +7,7 @@ export const getCryptoLoanFlexibleRepaymentHistory = {
   name: 'getCryptoLoanFlexibleRepaymentHistory',
   description: "Query historical flexible repayment records with pagination.\n\n**Features:**\n- Query by repayment ID or currency\n- Pagination support\n- View repayment details including principal and interest\n- Rate limit: 5 requests per UID\n\n**Use Cases:**\n- Track repayment history\n- Verify repayment transactions\n- Calculate total interest paid",
   inputSchema: z.object({
+    positionId: z.string().optional(),
     repayId: z.string().optional(),
     loanCurrency: z.string().optional(),
     limit: z.number().int().optional(),

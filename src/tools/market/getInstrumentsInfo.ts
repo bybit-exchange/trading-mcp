@@ -11,7 +11,7 @@ export const getInstrumentsInfo = {
     symbol: z.string().optional(),
     status: z.enum(["Trading", "PreLaunch", "Delivering"]).optional(),
     baseCoin: z.string().optional(),
-    limit: z.number().int().min(1).max(1000).default(500).optional(),
+    limit: z.number().int().min(1).max(1000).optional().meta({ default: 500 }),
     cursor: z.string().optional(),
     symbolType: z.enum(["linear", "option", "spot", "xstocks", "stock", "commodity"]).optional(),
   }),

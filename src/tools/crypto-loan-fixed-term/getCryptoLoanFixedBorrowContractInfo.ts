@@ -7,6 +7,7 @@ export const getCryptoLoanFixedBorrowContractInfo = {
   name: 'getCryptoLoanFixedBorrowContractInfo',
   description: "Query active borrow contracts (loans).\n\n**Rate limit:** 5 requests per UID",
   inputSchema: z.object({
+    positionId: z.string().optional(),
     orderId: z.string().optional(),
     loanId: z.string().optional(),
     orderCurrency: z.string().optional(),

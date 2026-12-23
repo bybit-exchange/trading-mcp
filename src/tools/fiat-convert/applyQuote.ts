@@ -12,7 +12,7 @@ export const applyQuote = {
     toCoin: z.string(),
     toCoinType: z.enum(["fiat", "crypto"]),
     requestAmount: z.string(),
-    requestCoinType: z.enum(["fiat", "crypto"]).default("fiat").optional(),
+    requestCoinType: z.enum(["fiat", "crypto"]).optional().meta({ default: "fiat" }),
   }),
   annotations: {"readOnlyHint":false,"destructiveHint":true,"openWorldHint":true},
   requiresApproval: true,
